@@ -1156,7 +1156,7 @@ fn edge_lane_offsets(scene: &SceneState) -> BTreeMap<EdgeId, f64> {
     }
 
     let mut lanes = BTreeMap::new();
-    for (_, edges) in grouped.iter_mut() {
+    for edges in grouped.values_mut() {
         edges.sort_by(|left, right| {
             left.edge_type
                 .cmp(&right.edge_type)

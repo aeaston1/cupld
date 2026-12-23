@@ -15,11 +15,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Rust 1.95
+      - name: Install Rust 1.99
         shell: bash
         run: |
-          rustup toolchain install 1.95 --profile minimal --component rustfmt --component clippy
-          rustup default 1.95
+          rustup toolchain install 1.99 --profile minimal --component rustfmt --component clippy
+          rustup default 1.99
 
       - name: Cargo fmt
         run: cargo fmt --check
@@ -60,11 +60,11 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Install Rust 1.95
+      - name: Install Rust 1.99
         shell: bash
         run: |
-          rustup toolchain install 1.95 --profile minimal
-          rustup default 1.95
+          rustup toolchain install 1.99 --profile minimal
+          rustup default 1.99
       - name: Storage failure and recovery tests
         run: cargo test --locked --lib storage::tests
       - name: Session writer integration tests
